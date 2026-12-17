@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Management - Stationery Shop</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+    <h1>Stationery Shop Management System</h1>
+    <nav>
+        <a href="index.html">Dashboard</a>
+        <a href="products.html">Products</a>
+        <a href="sales.html">Sales</a>
+        <a href="purchases.html">Purchases</a>
+        <a href="customers.html">Customers</a>
+        <a href="expenses.html">Expenses</a>
+        <a href="suppliers.html">Suppliers</a>
+        <a href="reports.html">Reports</a>
+    </nav>
+</header>
+
+<main>
+    <h2>Customer Management</h2>
+    <p>Register and manage your shop customers.</p>
+
+    <section>
+        <h3 id="formHeading">Register New Customer</h3>
+
+        <form id="customerForm">
+            <div class="form-group">
+                <label for="customerName">Customer Name</label>
+                <input type="text" id="customerName" required
+                    placeholder="Enter customer name">
+            </div>
+
+            <div class="form-group">
+                <label for="customerPhone">Telephone Number</label>
+                <input type="tel" id="customerPhone" required
+                    placeholder="Enter telephone number">
+            </div>
+
+            <div class="form-group">
+                <label for="customerEmail">Email Address</label>
+                <input type="email" id="customerEmail"
+                    placeholder="Enter email address">
+            </div>
+
+            <div class="form-group">
+                <label for="customerAddress">Address</label>
+                <input type="text" id="customerAddress"
+                    placeholder="Enter customer address">
+            </div>
+
+            <div class="form-buttons">
+                <button type="submit" id="customerSaveButton">
+                    Register Customer
+                </button>
+                <button type="reset" class="cancel-btn" id="customerCancelButton">
+                    Clear Form
+                </button>
+            </div>
+        </form>
+    </section>
+
+    <section>
+        <h3>Registered Customers</h3>
+
+        <input type="search" id="customerSearch"
+            placeholder="Search by name or telephone number">
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Customer ID</th>
+                        <th>Name</th>
+                        <th>Telephone</th>
+                        <th>Email</th>
+                        <th>Address</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="customersTableBody"></tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<script src="customer.js"></script>
+</body>
+</html>

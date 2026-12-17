@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Management - Stationery Shop</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+    <h1>Stationery Shop Management System</h1>
+    <nav>
+        <a href="index.html">Dashboard</a>
+        <a href="products.html">Products</a>
+        <a href="sales.html">Sales</a>
+        <a href="purchases.html">Purchases</a>
+        <a href="customers.html">Customers</a>
+        <a href="expenses.html">Expenses</a>
+        <a href="suppliers.html">Suppliers</a>
+        <a href="reports.html">Reports</a>
+    </nav>
+</header>
+
+<main>
+    <h2>Sales Management</h2>
+    <p>Record sales and automatically update inventory.</p>
+
+    <section>
+        <h3>Record New Sale</h3>
+
+        <form id="salesForm">
+
+            <div class="form-group">
+                <label for="saleProduct">Select Product</label>
+                <select id="saleProduct" required>
+                    <option value="">Select Product</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="saleUnit">Selling Unit</label>
+                <select id="saleUnit" required>
+                    <option value="">Select Unit</option>
+                    <option value="big">Big Unit</option>
+                    <option value="small">Small Unit</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="saleQuantity">Quantity</label>
+                <input type="number" id="saleQuantity"
+                    min="1" step="1" required>
+            </div>
+
+            <div class="form-group">
+                <label for="saleCustomer">Customer Name (Optional)</label>
+                <input type="text" id="saleCustomer"
+                    placeholder="Enter customer name">
+            </div>
+
+            <div class="form-group">
+                <label for="paymentMethod">Payment Method</label>
+                <select id="paymentMethod" required>
+                    <option value="">Select Payment Method</option>
+                    <option value="Cash">Cash</option>
+                    <option value="Mobile Money">Mobile Money</option>
+                    <option value="Bank">Bank</option>
+                    <option value="Credit">Credit</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Unit Selling Price</label>
+                <input type="text" id="saleUnitPrice" readonly
+                    placeholder="Select product and unit">
+            </div>
+
+            <div class="form-group">
+                <label>Total Sale Amount</label>
+                <input type="text" id="saleTotal" readonly
+                    placeholder="UGX 0">
+            </div>
+
+            <div class="form-buttons">
+                <button type="submit">Complete Sale</button>
+                <button type="reset" class="cancel-btn">Clear Form</button>
+            </div>
+
+        </form>
+    </section>
+
+    <section>
+        <h3>Sales Summary</h3>
+        <div class="summary-card">
+            <span>Total Sales Today</span>
+            <h2 id="todaySalesTotal">UGX 0</h2>
+        </div>
+    </section>
+
+    <section>
+        <h3>Sales History</h3>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Product</th>
+                        <th>Quantity</th>
+                        <th>Unit Price</th>
+                        <th>Total</th>
+                        <th>Customer</th>
+                        <th>Payment</th>
+                    </tr>
+                </thead>
+                <tbody id="salesTableBody"></tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<script src="sales.js"></script>
+
+</body>
+</html>

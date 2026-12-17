@@ -1,257 +1,264 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Products - Business Management</title>
+    <title>Product Management - Stationery Shop</title>
     <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
 
-    <!-- Sidebar -->
-    <aside class="sidebar">
-        <h2>My Business</h2>
-
+    <header>
+        <h1>Stationery Shop Management System</h1>
         <nav>
             <a href="index.html">Dashboard</a>
-            <a href="products.html" class="active">Products</a>
+            <a href="products.html">Products</a>
             <a href="sales.html">Sales</a>
+            <a href="purchases.html">Purchases</a>
             <a href="customers.html">Customers</a>
             <a href="expenses.html">Expenses</a>
+            <a href="suppliers.html">Suppliers</a>
             <a href="reports.html">Reports</a>
         </nav>
-    </aside>
+    </header>
 
+    <main>
+        <h2>Product Management</h2>
 
-    <!-- Main Content -->
-    <main class="main-content">
+        <button type="button" onclick="showForm()">Add New Product</button>
 
-        <!-- Page Header -->
-        <header class="page-header">
-            <div>
-                <h1>Products</h1>
-                <p>Manage your business products and stock</p>
-            </div>
+        <!-- PRODUCT REGISTRATION FORM -->
+        <section id="addProductForm" style="display: none;">
+            <h3>Product Details</h3>
 
-            <button class="add-product-btn" onclick="showForm()">
-                + Add Product
-            </button>
-        </header>
-
-
-        <!-- Add Product Form -->
-        <section class="product-form" id="productFormSection">
-
-            <h2>Add New Product</h2>
-
-            <form id="addProductForm">
+            <form id="productEntryForm">
 
                 <div class="form-group">
                     <label for="productName">Product Name</label>
-                    <input
-                        type="text"
-                        id="productName"
-                        placeholder="e.g. Coca-Cola"
-                        required>
+                    <input type="text" id="productName" required>
                 </div>
-
 
                 <div class="form-group">
                     <label for="category">Category</label>
+                    <input type="text" id="category" required>
+                </div>
 
-                    <select id="category" required>
-                        <option value="">Select Category</option>
-                        <option value="Drinks">Drinks</option>
-                        <option value="Food">Food</option>
-                        <option value="Household">Household</option>
-                        <option value="Dairy">Dairy</option>
-                        <option value="Other">Other</option>
+                <div class="form-group">
+                    <label for="bigUnit">Big Unit</label>
+                    <input type="text" id="bigUnit"
+                        placeholder="e.g. Bundle, Box, Ream" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="smallUnit">Small Unit</label>
+                    <input type="text" id="smallUnit"
+                        placeholder="e.g. Book, Pen, Sheet" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="conversionRate">Conversion Rate</label>
+                    <input type="number" id="conversionRate"
+                        min="1" step="1" required>
+                    <small>Number of small units in one big unit.</small>
+                </div>
+
+                <h3>Buying Prices</h3>
+
+                <div class="form-group">
+                    <label for="buyingPriceBig">Buying Price - Big Unit</label>
+                    <input type="number" id="buyingPriceBig"
+                        min="0" step="0.01" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="buyingPriceSmall">Buying Price - Small Unit</label>
+                    <input type="number" id="buyingPriceSmall"
+                        min="0" step="0.01" required>
+                </div>
+
+                <h3>Selling Prices</h3>
+
+                <div class="form-group">
+                    <label for="sellingPriceBig">Selling Price - Big Unit</label>
+                    <input type="number" id="sellingPriceBig"
+                        min="0" step="0.01" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="sellingPriceSmall">Selling Price - Small Unit</label>
+                    <input type="number" id="sellingPriceSmall"
+                        min="0" step="0.01" required>
+                </div>
+
+                <h3>Opening Stock</h3>
+
+                <div class="form-group">
+                    <label for="openingStock">Opening Stock Quantity</label>
+                    <input type="number" id="openingStock"
+                        min="0" step="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="stockUnit">Opening Stock Unit</label>
+                    <select id="stockUnit" required>
+                        <option value="">Select Unit</option>
+                        <option value="big">Big Unit</option>
+                        <option value="small">Small Unit</option>
                     </select>
                 </div>
 
+                <h3>Low Stock Alert Settings</h3>
 
                 <div class="form-group">
-                    <label for="buyingPrice">Buying Price (UGX)</label>
-
-                    <input
-                        type="number"
-                        id="buyingPrice"
-                        placeholder="e.g. 1500"
-                        min="0"
-                        required>
+                    <label for="minimumStock">Minimum Stock Level</label>
+                    <input type="number" id="minimumStock"
+                        min="0" step="1" value="0" required>
                 </div>
-
 
                 <div class="form-group">
-                    <label for="sellingPrice">Selling Price (UGX)</label>
-
-                    <input
-                        type="number"
-                        id="sellingPrice"
-                        placeholder="e.g. 2000"
-                        min="0"
-                        required>
+                    <label for="minimumStockUnit">Minimum Stock Unit</label>
+                    <select id="minimumStockUnit" required>
+                        <option value="">Select Unit</option>
+                        <option value="big">Big Unit</option>
+                        <option value="small">Small Unit</option>
+                    </select>
                 </div>
 
+                <button type="submit" id="saveProductButton">
+                    Save Product
+                </button>
 
-                <div class="form-group">
-                    <label for="quantity">Quantity</label>
+                <button type="button" onclick="hideForm()">
+                    Cancel
+                </button>
 
-                    <input
-                        type="number"
-                        id="quantity"
-                        placeholder="e.g. 50"
-                        min="0"
-                        required>
-                </div>
+            </form>
+        </section>
 
+        <hr>
 
-                <div class="form-buttons">
+        <!-- PRODUCT LIST -->
+        <section>
+            <h3>Product List</h3>
 
-                    <button type="submit" class="save-btn">
-                        Save Product
-                    </button>
+            <div class="form-group">
+                <label for="searchInput">Search Products</label>
+                <input type="text" id="searchInput"
+                    placeholder="Search by product name or category..."
+                    oninput="searchProducts()">
+            </div>
 
-                    <button
-                        type="button"
-                        class="cancel-btn"
-                        onclick="hideForm()">
+            <table border="1" width="100%">
+                <thead>
+                    <tr>
+                        <th>Product ID</th>
+                        <th>Product Name</th>
+                        <th>Category</th>
+                        <th>Units</th>
+                        <th>Buying Prices</th>
+                        <th>Selling Prices</th>
+                        <th>Available Stock</th>
+                        <th>Stock Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="productsTableBody">
+                </tbody>
+            </table>
+        </section>
+
+        <hr>
+
+        <!-- STOCK MANAGEMENT -->
+        <section>
+            <h3>Stock Management</h3>
+
+            <button type="button" onclick="showStockForm()">
+                Manage Stock
+            </button>
+
+            <div id="stockForm" style="display: none;">
+
+                <h3>Record Stock Movement</h3>
+
+                <form id="stockEntryForm">
+
+                    <div class="form-group">
+                        <label for="stockProduct">Select Product</label>
+                        <select id="stockProduct" required>
+                            <option value="">Select Product</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="movementType">Movement Type</label>
+                        <select id="movementType" required>
+                            <option value="">Select Movement</option>
+                            <option value="addition">Add Stock</option>
+                            <option value="reduction">Reduce Stock</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="movementQuantity">Quantity</label>
+                        <input type="number" id="movementQuantity"
+                            min="1" step="1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="movementUnit">Stock Unit</label>
+                        <select id="movementUnit" required>
+                            <option value="">Select Unit</option>
+                            <option value="big">Big Unit</option>
+                            <option value="small">Small Unit</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="movementReason">Reason</label>
+                        <input type="text" id="movementReason"
+                            placeholder="e.g. New purchase, damaged goods"
+                            required>
+                    </div>
+
+                    <button type="submit">Save Stock Movement</button>
+
+                    <button type="button" onclick="hideStockForm()">
                         Cancel
                     </button>
 
-                </div>
-
-            </form>
-
+                </form>
+            </div>
         </section>
 
+        <hr>
 
-        <!-- Product List -->
-        <section class="products-section">
+        <!-- STOCK HISTORY -->
+        <section id="stockHistorySection">
+            <h3>Stock Movement History</h3>
 
-            <div class="products-header">
+            <table border="1" width="100%">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Product</th>
+                        <th>Movement</th>
+                        <th>Quantity</th>
+                        <th>Reason</th>
+                        <th>Balance</th>
+                    </tr>
+                </thead>
 
-                <h2>Product List</h2>
-
-                <input
-                    type="text"
-                    id="searchProduct"
-                    placeholder="Search products..."
-                    onkeyup="searchProducts()">
-
-            </div>
-
-
-            <div class="table-container">
-
-                <table id="productsTable">
-
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Product</th>
-                            <th>Category</th>
-                            <th>Buying Price</th>
-                            <th>Selling Price</th>
-                            <th>Stock</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
-
-
-                    <tbody>
-
-                        <tr>
-                            <td>001</td>
-                            <td>Coca-Cola</td>
-                            <td>Drinks</td>
-                            <td>UGX 1,500</td>
-                            <td>UGX 2,000</td>
-                            <td>50</td>
-                            <td>
-                                <button class="edit-btn" type="button">
-                                    Edit
-                                </button>
-
-                                <button class="delete-btn" type="button">
-                                    Delete
-                                </button>
-                            </td>
-                        </tr>
-
-
-                        <tr>
-                            <td>002</td>
-                            <td>Bread</td>
-                            <td>Food</td>
-                            <td>UGX 3,000</td>
-                            <td>UGX 4,000</td>
-                            <td>20</td>
-                            <td>
-                                <button class="edit-btn" type="button">
-                                    Edit
-                                </button>
-
-                                <button class="delete-btn" type="button">
-                                    Delete
-                                </button>
-                            </td>
-                        </tr>
-
-
-                        <tr>
-                            <td>003</td>
-                            <td>Milk</td>
-                            <td>Dairy</td>
-                            <td>UGX 2,000</td>
-                            <td>UGX 2,500</td>
-                            <td class="low-stock">5</td>
-                            <td>
-                                <button class="edit-btn" type="button">
-                                    Edit
-                                </button>
-
-                                <button class="delete-btn" type="button">
-                                    Delete
-                                </button>
-                            </td>
-                        </tr>
-
-
-                        <tr>
-                            <td>004</td>
-                            <td>Sugar</td>
-                            <td>Food</td>
-                            <td>UGX 4,000</td>
-                            <td>UGX 5,000</td>
-                            <td>30</td>
-                            <td>
-                                <button class="edit-btn" type="button">
-                                    Edit
-                                </button>
-
-                                <button class="delete-btn" type="button">
-                                    Delete
-                                </button>
-                            </td>
-                        </tr>
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
+                <tbody id="stockHistoryTable">
+                </tbody>
+            </table>
         </section>
 
     </main>
 
-
-    <!-- JavaScript -->
     <script src="script.js"></script>
 
 </body>
-
 </html>

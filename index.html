@@ -1,84 +1,268 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Business Management System</title>
+    <title>Dashboard - Stationery Shop</title>
     <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
-    <!--sidebar-->
-    <aside class="sidebar">
-        <h2>My Business</h2>
 
-        <nav>
-            <a href="index.html" class="active">Dashboard</a>
-            <a href="products.html">Products</a>
-            <a href="sales.html">Sales</a>
-            <a href="customers.html">Customers</a>
-            <a href="expenses.html">Expenses</a>
-            <a href="reports.html">Reports</a>
-        </nav>
-    </aside>
-    <!--Main content-->
-    <main class="main-content">
-        <Header>
-            <h1>Dashboard</h1>
-            <p>Welcome to My Business Management System</p>
-        </Header>
+<header>
+    <h1>Stationery Shop Management System</h1>
+    <nav>
+        <a href="index.html">Dashboard</a>
+        <a href="products.html">Products</a>
+        <a href="sales.html">Sales</a>
+        <a href="purchases.html">Purchases</a>
+        <a href="customers.html">Customers</a>
+        <a href="expenses.html">Expenses</a>
+        <a href="suppliers.html">Suppliers</a>
+        <a href="reports.html">Reports</a>
+    </nav>
+</header>
 
-        <!--Summery cards-->
-        <section class="card">
-            <div class="card">
-                <h3>Today's Sales</h3>
-                <p>UGX 450000</p>
-            </div>
+<main class="dashboard">
 
-            <div class="card">
-                <h3>Products</h3>
-                <p>125</p>
-            </div>
+    <div class="dashboard-heading">
+        <div>
+            <h2>Business Dashboard</h2>
+            <p>Overview of your stationery shop operations.</p>
+        </div>
+        <p id="currentDate"></p>
+    </div>
 
-            <div class="card">
-                <h3>Expenses</h3>
-                <p> UGX 80,000</p>
-            </div>
+    <section class="dashboard-cards">
 
-            <div class="card">
-                <h3>Profit</h3>
-                <p>UGX 370,000</p>
-            </div>
-        </section>
+        <div class="summary-card">
+            <span>Total Products</span>
+            <h2 id="totalProducts">0</h2>
+            <p>Registered products</p>
+        </div>
 
-        <!--Recent Sales-->
-        <section class="recent-sales">
-            <h2>Recent Sales</h2>
+        <div class="summary-card">
+            <span>Low Stock Items</span>
+            <h2 id="lowStockProducts">0</h2>
+            <p>Products requiring attention</p>
+        </div>
+
+        <div class="summary-card">
+            <span>Today's Sales</span>
+            <h2 id="todaySales">UGX 0</h2>
+            <p>Completed sales today</p>
+        </div>
+
+        <div class="summary-card">
+            <span>Today's Expenses</span>
+            <h2 id="todayExpenses">UGX 0</h2>
+            <p>Recorded expenses today</p>
+        </div>
+
+    </section>
+
+    <section class="dashboard-panel">
+        <h3>Inventory Alerts</h3>
+
+        <div class="table-container">
             <table>
                 <thead>
                     <tr>
                         <th>Product</th>
-                        <th>Quantity</th>
-                        <th>Price</th>
-                        <th>Total</th>
+                        <th>Available Stock</th>
+                        <th>Minimum Stock</th>
+                        <th>Status</th>
                     </tr>
                 </thead>
-
-                <tbody>
-                    <tr>
-                        <td>Coca-cola</td><td>5</td><td>UGX 2,000</td><td>UGX 10,000</td>
-                    </tr>
-                    <tr>
-                        <td>Bread</td><td>3</td><td>UGX 4,000</td><td>UGX 12,000</td>
-                    </tr>
-                    <tr>
-                        <td>Milk</td><td>4</td><td>UGX 2,500</td><td>UGX 10,000</td>
-                    </tr>
-                </tbody>
+                <tbody id="lowStockTable"></tbody>
             </table>
-        </section>
-    </main>
-</body>
+        </div>
+    </section>
 
+    <section class="dashboard-panel">
+        <h3>Recent Transactions</h3>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Transaction</th>
+                        <th>Description</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+                <tbody id="recentTransactions"></tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // Current date
+    document.getElementById("currentDate").textContent =
+        new Date().toLocaleDateString("en-UG", {
+            weekday: "long",
+            year: "numeric",
+            month: "long",
+            day: "numeric"
+        });
+
+    // Load saved records
+    const products = JSON.parse(
+        localStorage.getItem("stationeryProducts") || "[]"
+    );
+
+    const sales = JSON.parse(
+        localStorage.getItem("stationerySales") || "[]"
+    );
+
+    const expenses = JSON.parse(
+        localStorage.getItem("stationeryExpenses") || "[]"
+    );
+
+    const today = new Date().toDateString();
+
+    // Total products
+    document.getElementById("totalProducts").textContent =
+        products.length;
+
+    // Calculate stock thresholds
+    function getMinimumStock(product) {
+        if (product.minimumStockInSmallUnits !== undefined) {
+            return Number(product.minimumStockInSmallUnits) || 0;
+        }
+
+        const minimum = Number(product.minimumStock) || 0;
+        const rate = Number(product.conversionRate) || 1;
+
+        return product.minimumStockUnit === "big"
+            ? minimum * rate
+            : minimum;
+    }
+
+    // Identify low-stock products
+    const lowStock = products.filter(product =>
+        Number(product.stockInSmallUnits) <= getMinimumStock(product)
+    );
+
+    document.getElementById("lowStockProducts").textContent =
+        lowStock.length;
+
+    // Today's sales
+    const todaysSales = sales.filter(sale =>
+        new Date(sale.date).toDateString() === today
+    );
+
+    const salesTotal = todaysSales.reduce(
+        (sum, sale) => sum + Number(sale.total || 0), 0
+    );
+
+    document.getElementById("todaySales").textContent =
+        "UGX " + salesTotal.toLocaleString("en-UG");
+
+    // Today's expenses
+    const todaysExpenses = expenses.filter(expense =>
+        new Date(expense.date).toDateString() === today
+    );
+
+    const expensesTotal = todaysExpenses.reduce(
+        (sum, expense) => sum + Number(expense.amount || 0), 0
+    );
+
+    document.getElementById("todayExpenses").textContent =
+        "UGX " + expensesTotal.toLocaleString("en-UG");
+
+    // Inventory alerts
+    const lowStockTable = document.getElementById("lowStockTable");
+    lowStockTable.innerHTML = "";
+
+    if (lowStock.length === 0) {
+        lowStockTable.innerHTML =
+            '<tr><td colspan="4">No low-stock products.</td></tr>';
+    } else {
+        lowStock.forEach(product => {
+            const row = document.createElement("tr");
+
+            const values = [
+                product.name,
+                Number(product.stockInSmallUnits) + " " + product.smallUnit,
+                getMinimumStock(product) + " " + product.smallUnit,
+                "LOW STOCK"
+            ];
+
+            values.forEach(value => {
+                const cell = document.createElement("td");
+                cell.textContent = value;
+
+                if (value === "LOW STOCK") {
+                    cell.style.color = "red";
+                    cell.style.fontWeight = "bold";
+                }
+
+                row.appendChild(cell);
+            });
+
+            lowStockTable.appendChild(row);
+        });
+    }
+
+    // Recent transactions
+    const recentTable = document.getElementById("recentTransactions");
+    recentTable.innerHTML = "";
+
+    const transactions = [
+        ...sales.map(sale => ({
+            date: sale.date,
+            type: "Sale",
+            description:
+                (sale.productName || "Product") + " - " +
+                sale.quantity + " " + sale.unit,
+            amount: Number(sale.total) || 0
+        })),
+        ...expenses.map(expense => ({
+            date: expense.date,
+            type: "Expense",
+            description: expense.description || expense.category || "Business expense",
+            amount: Number(expense.amount) || 0
+        }))
+    ];
+
+    transactions.sort((a, b) =>
+        new Date(b.date) - new Date(a.date)
+    );
+
+    const recentTransactions = transactions.slice(0, 5);
+
+    if (recentTransactions.length === 0) {
+        recentTable.innerHTML =
+            '<tr><td colspan="4">No transactions recorded yet.</td></tr>';
+    } else {
+        recentTransactions.forEach(transaction => {
+            const row = document.createElement("tr");
+
+            const values = [
+                new Date(transaction.date).toLocaleString("en-UG"),
+                transaction.type,
+                transaction.description,
+                "UGX " + transaction.amount.toLocaleString("en-UG")
+            ];
+
+            values.forEach(value => {
+                const cell = document.createElement("td");
+                cell.textContent = value;
+                row.appendChild(cell);
+            });
+
+            recentTable.appendChild(row);
+        });
+    }
+
+});
+</script>
+
+</body>
 </html>

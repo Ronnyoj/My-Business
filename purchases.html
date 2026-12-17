@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Purchase Management - Stationery Shop</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <h1>Stationery Shop Management System</h1>
+        <nav>
+            <a href="index.html">Dashboard</a>
+            <a href="products.html">Products</a>
+            <a href="sales.html">Sales</a>
+            <a href="purchases.html">Purchases</a>
+            <a href="expenses.html">Expenses</a>
+            <a href="customers.html">Customers</a>
+            <a href="suppliers.html">Suppliers</a>
+            <a href="reports.html">Reports</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h2>Purchase Management</h2>
+
+        <section class="summary-cards">
+            <div class="card">
+                <h3>Total Purchases Today</h3>
+                <p id="todayPurchaseTotal">UGX 0</p>
+            </div>
+            <div class="card">
+                <h3>Total Purchase Records</h3>
+                <p id="purchaseCount">0</p>
+            </div>
+        </section>
+
+        <section class="form-container">
+            <h3>Record New Purchase</h3>
+
+            <form id="purchaseForm">
+
+                <div>
+                    <label for="purchaseDate">Purchase Date *</label>
+                    <input type="date" id="purchaseDate" required>
+                </div>
+
+                <div>
+                    <label for="purchaseSupplier">Supplier *</label>
+                    <select id="purchaseSupplier" required>
+                        <option value="">Select Supplier</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="purchaseProduct">Product *</label>
+                    <select id="purchaseProduct" required>
+                        <option value="">Select Product</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="purchaseUnit">Purchase Unit *</label>
+                    <select id="purchaseUnit" required>
+                        <option value="big">Big Unit</option>
+                        <option value="small">Small Unit</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="purchaseQuantity">Quantity *</label>
+                    <input type="number" id="purchaseQuantity"
+                        min="0.01" step="any" required>
+                </div>
+
+                <div>
+                    <label for="purchaseUnitPrice">Buying Price per Unit (UGX) *</label>
+                    <input type="number" id="purchaseUnitPrice"
+                        min="0" step="any" required>
+                </div>
+
+                <div>
+                    <label for="purchaseTotal">Total Purchase Cost (UGX)</label>
+                    <input type="number" id="purchaseTotal" readonly>
+                </div>
+
+                <div>
+                    <label for="purchaseReference">Reference / Invoice Number</label>
+                    <input type="text" id="purchaseReference">
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit">Record Purchase</button>
+                    <button type="reset">Clear Form</button>
+                </div>
+
+            </form>
+        </section>
+
+        <section class="table-container">
+            <h3>Purchase History</h3>
+
+            <input type="search" id="purchaseSearch"
+                placeholder="Search by product, supplier or reference...">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Purchase ID</th>
+                        <th>Date</th>
+                        <th>Supplier</th>
+                        <th>Product</th>
+                        <th>Quantity</th>
+                        <th>Unit</th>
+                        <th>Unit Price</th>
+                        <th>Total</th>
+                        <th>Reference</th>
+                    </tr>
+                </thead>
+                <tbody id="purchasesTableBody"></tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="purchases.js"></script>
+</body>
+</html>
